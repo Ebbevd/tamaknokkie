@@ -1,0 +1,2 @@
+# tamaknokkie
+c++ custom tamagochi 
