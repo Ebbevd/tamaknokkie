@@ -1,0 +1,94 @@
+cmake_minimum_required(VERSION 3.16)
+project(tamagotchi VERSION 0.1.0 LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+option(TAMA_BUILD_TESTS "Build unit tests" ON)
+option(TAMA_BUILD_SDL "Build the SDL2 frontend" OFF)
+
+# Default to Release if nothing was chosen
+if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
+  set(CMAKE_BUILD_TYPE Release)
+endif()
+
+# Shared warning flags
+add_library(tama_warnings INTERFACE)
+if(MSVC)
+  target_compile_options(tama_warnings INTERFACE /W4)
+else()
+  target_compile_options(tama_warnings INTERFACE -Wall -Wextra -Wpedantic)
+endif()
+
+# ---------------------------------------------------------------------------
+# Core: pure game logic, no platform dependencies (portable to embedded)
+# ---------------------------------------------------------------------------
+add_library(tama_core
+  src/core/Pet.cpp
+  src/core/Needs.cpp
+  src/core/PetStateMachine.cpp
+  src/core/Game.cpp
+)
+target_include_directories(tama_core PUBLIC src)
+target_link_libraries(tama_core PRIVATE tama_warnings)
+
+# ---------------------------------------------------------------------------
+# Platform: concrete implementations of the interfaces in src/platform
+# ---------------------------------------------------------------------------
+add_library(tama_platform
+  src/platform/SystemClock.cpp
+  src/platform/FileStorage.cpp
+  src/platform/TerminalInput.cpp
+  src/platform/TerminalRenderer.cpp
+)
+target_link_libraries(tama_platform PUBLIC tama_core PRIVATE tama_warnings)
+
+# ---------------------------------------------------------------------------
+# Terminal app (default frontend)
+# ---------------------------------------------------------------------------
+add_executable(tama_cli src/app/main_cli.cpp)
+target_link_libraries(tama_cli PRIVATE tama_platform tama_warnings)
+
+# ---------------------------------------------------------------------------
+# Optional SDL2 frontend (sprites, sound, window)
+# ---------------------------------------------------------------------------
+if(TAMA_BUILD_SDL)
+  find_package(SDL2 REQUIRED)
+  add_library(tama_sdl
+    src/platform/sdl/SdlRenderer.cpp
+    src/platform/sdl/SdlInput.cpp
+  )
+  target_link_libraries(tama_sdl PUBLIC tama_platform SDL2::SDL2 PRIVATE tama_warnings)
+
+  add_executable(tama_sdl_app src/app/main_sdl.cpp)
+  target_link_libraries(tama_sdl_app PRIVATE tama_sdl tama_warnings)
+
+  # Copy sprites/sounds next to the binary
+  add_custom_command(TARGET tama_sdl_app POST_BUILD
+    COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:tama_sdl_app>/assets)
+endif()
+
+# ---------------------------------------------------------------------------
+# Tests (core is testable because it never touches real time or I/O)
+# ---------------------------------------------------------------------------
+if(TAMA_BUILD_TESTS)
+  enable_testing()
+  include(FetchContent)
+  FetchContent_Declare(
+    doctest
+    GIT_REPOSITORY https://github.com/doctest/doctest.git
+    GIT_TAG v2.4.11
+  )
+  FetchContent_MakeAvailable(doctest)
+
+  add_executable(tama_tests
+    tests/test_main.cpp
+    tests/test_needs.cpp
+    tests/test_state_machine.cpp
+  )
+  target_link_libraries(tama_tests PRIVATE tama_core doctest::doctest tama_warnings)
+  add_test(NAME tama_tests COMMAND tama_tests)
+endif()
