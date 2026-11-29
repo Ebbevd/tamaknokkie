@@ -156,7 +156,7 @@ such as random sickness or mini-game outcomes, and keeps tests deterministic.
 
 Requirements:
 
-- A C++17 compiler (GCC, Clang or MSVC)
+- A C++20 compiler (GCC, Clang or MSVC)
 - CMake 3.16 or newer
 - SDL2 (only for the graphical frontend)
 - Internet access on first configure if tests are enabled (doctest is fetched
@@ -220,3 +220,4 @@ ctest --test-dir build --output-on-failure
 - [ ] Evolution and life stages
 - [ ] Mini-games
 - [ ] SDL2 frontend with sprites and sound
+- [ ] Hardware implementation
