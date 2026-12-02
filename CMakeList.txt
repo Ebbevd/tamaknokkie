@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.16)
 project(tamagotchi VERSION 0.1.0 LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
@@ -26,10 +26,10 @@ endif()
 # Core: pure game logic, no platform dependencies (portable to embedded)
 # ---------------------------------------------------------------------------
 add_library(tama_core
-  src/core/Pet.cpp
-  src/core/Needs.cpp
-  src/core/PetStateMachine.cpp
-  src/core/Game.cpp
+  src/core/pet.cpp
+  src/core/needs.cpp
+  src/core/pet_state_machine.cpp
+  src/core/game.cpp
 )
 target_include_directories(tama_core PUBLIC src)
 target_link_libraries(tama_core PRIVATE tama_warnings)
@@ -38,10 +38,10 @@ target_link_libraries(tama_core PRIVATE tama_warnings)
 # Platform: concrete implementations of the interfaces in src/platform
 # ---------------------------------------------------------------------------
 add_library(tama_platform
-  src/platform/SystemClock.cpp
-  src/platform/FileStorage.cpp
-  src/platform/TerminalInput.cpp
-  src/platform/TerminalRenderer.cpp
+  src/platform/clock.cpp
+  src/platform/storage.cpp
+  src/platform/terminal_input.cpp
+  src/platform/terminal_renderer.cpp
 )
 target_link_libraries(tama_platform PUBLIC tama_core PRIVATE tama_warnings)
 
@@ -57,8 +57,8 @@ target_link_libraries(tama_cli PRIVATE tama_platform tama_warnings)
 if(TAMA_BUILD_SDL)
   find_package(SDL2 REQUIRED)
   add_library(tama_sdl
-    src/platform/sdl/SdlRenderer.cpp
-    src/platform/sdl/SdlInput.cpp
+    src/platform/sdl/sdl_renderer.cpp
+    src/platform/sdl/sdl_input.cpp
   )
   target_link_libraries(tama_sdl PUBLIC tama_platform SDL2::SDL2 PRIVATE tama_warnings)
 
