@@ -62,7 +62,8 @@ tamaknokkie/
 │   │   ├── needs.{h,cpp}
 │   │   ├── pet_state_machine.{h,cpp}
 │   │   ├── action.h
-│   │   └── game.{h,cpp}
+│   │   ├── game.{h,cpp}
+|   |   └── command_manager.cpp
 │   ├── platform/              interfaces and implementations
 │   │   ├── renderer.h
 │   │   ├── input.h
@@ -87,6 +88,7 @@ tamaknokkie/
 | `needs`                 | Hunger, happiness, energy and hygiene, and how fast they decay |
 | `pet_state_machine`     | Behaviour states and the rules for moving between them |
 | `action.h`              | Enum of player actions: Feed, Play, Clean, Sleep, Heal |
+| `command_manager`       | Handles the CLI commands for the pet                   |
 | `game`                  | Ties it together with `update(dt)` and `handle(action)` |
 
 **Platform (`src/platform/`)**
