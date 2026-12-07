@@ -1,8 +1,18 @@
+#pragma once
+#include "needs.h"
 
-class tamaGochi{
+class tamaPet{
     public:
-        void setLives(int lives);
-    
+        explicit tamaPet(const NeedDecayRates& rates);
+
+        void update(float deltaTime);
+
+        // For modifying needs
+        tamaNeeds& setNeeds();
+
+        // For reading needs
+        const tamaNeeds& getNeeds() const;
+
     private:
-        int lives; 
+        tamaNeeds needs;
 };

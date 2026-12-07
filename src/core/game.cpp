@@ -5,8 +5,9 @@
 using namespace std;
 
 // Constructor
-GameManager::GameManager() : commandManager(*this) {
-    // first initialise the command manager
+GameManager::GameManager()
+    : commandManager(*this),
+      tamaPet(NeedDecayRates{}){
     gameRunning = true;
 
     cout << ACSII::WELCOME_BANNER << "\n";
@@ -16,7 +17,7 @@ GameManager::GameManager() : commandManager(*this) {
 
     // Start input thread
     inputThread = thread(&GameManager::readUserInput, this);
-};
+}
 
 // Destructor
 GameManager::~GameManager() {
@@ -26,13 +27,24 @@ GameManager::~GameManager() {
     }
 };
 
+void GameManager::update(float deltaTime)
+{
+    tamaPet.update(deltaTime);
+}
+
 // Game status
 bool GameManager::getGameStatus(){
     return gameRunning;
 };
 
+// Stop Game
 void GameManager::stopGame() {
     gameRunning = false;
+}
+
+// get tama status
+const NeedValues& GameManager::getTamaStatus() const {
+    return tamaPet.getNeeds().getValues();
 }
 
 // ASCII animation
@@ -70,7 +82,6 @@ void GameManager::readUserInput() {
 
 // MAIN THREAD
 void GameManager::handleUserInput() {
-
     while (true) {
         std::string command;
         // Retrieve command from queue

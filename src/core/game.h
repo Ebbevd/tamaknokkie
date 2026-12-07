@@ -1,4 +1,7 @@
+#pragma once
+
 #include "platform/clock.h"
+#include "pet.h"
 
 #include <unordered_map>
 #include <functional>
@@ -12,6 +15,11 @@
 class GameManager;
 
 class CommandManager {
+    public:
+        CommandManager(GameManager& game);
+
+        void executeCommand(const std::string& command);
+
     private:
         GameManager& game;
 
@@ -19,12 +27,8 @@ class CommandManager {
 
         void helpCommand();
         void quitCommand();
-        void statusCommand();
-
-    public:
-        CommandManager(GameManager& game);
-
-        void executeCommand(const std::string& command);
+        void gameStatusCommand();
+        void tamaStatusCommand();
 };
 
 class GameManager{
@@ -33,10 +37,15 @@ class GameManager{
         ~GameManager();
 
         bool getGameStatus();
+        Clock gameClock;
+
+        const NeedValues& getTamaStatus() const;
 
         void updateAnimationCli();
         void handleUserInput();
         void stopGame();
+
+        void update(float deltaTime);
 
     private:
         bool gameRunning = true;
@@ -44,6 +53,9 @@ class GameManager{
 
         Clock animationClock;
         CommandManager commandManager;
+
+        // Pet
+        tamaPet tamaPet; 
 
         // Command queue
         std::queue<std::string> commandQueue;
