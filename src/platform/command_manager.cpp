@@ -6,10 +6,11 @@
 
 
 // COMMAND MANAGER
-CommandManager::CommandManager(GameManager& game) : game(game) {
+CommandManager::CommandManager(GameManager& game, TerminalInput& terminal) : game(game), terminal(terminal) {
     commandList = {
         {"help", [this]() { helpCommand(); }},
         {"quit", [this]() { quitCommand(); }},
+        {"clear", [this]() { ClearCommand(); }},
         {"tama-status", [this]() { tamaStatusCommand(); }},
     };
 }
@@ -27,12 +28,18 @@ void CommandManager::helpCommand() {
     std::cout << "Available commands:\n";
     std::cout << " help\n";
     std::cout << " quit\n";
+    std::cout << " clear\n";
     std::cout << " tama-status \n \n";
 }
 
 void CommandManager::quitCommand() {
     std::cout << "Closing game...\n \n";
     game.stopGame();
+}
+
+void CommandManager::ClearCommand() {
+    std::cout << "\033[2J\033[H" << std::flush;
+    terminal.drawIntro();
 }
 
 void CommandManager::tamaStatusCommand() {

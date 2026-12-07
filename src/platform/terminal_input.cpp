@@ -8,16 +8,17 @@ using namespace std;
 
 // Constructor
 TerminalInput::TerminalInput(GameManager& game)
-    : commandManager(game)
+    : commandManager(game, *this)
 {
-    cout << ACSII::WELCOME_BANNER << "\n";
-    cout << ACSII::DEV_STATUS << "\n";
-
-    cout << "\nType 'help' for available commands.\n";
-
     // Start input thread
     inputThread = thread(&TerminalInput::readUserInput, this);
 };
+
+void TerminalInput::drawIntro() {
+    std::cout << ACSII::WELCOME_BANNER << "\n";
+    std::cout << ACSII::DEV_STATUS << "\n";
+    std::cout << "\nType 'help' for available commands.\n";
+}
 
 // Destructor
 TerminalInput::~TerminalInput() {
