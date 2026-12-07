@@ -62,15 +62,16 @@ tamaknokkie/
 │   │   ├── needs.{h,cpp}
 │   │   ├── pet_state_machine.{h,cpp}
 │   │   ├── action.h
-│   │   ├── game.{h,cpp}
-|   |   └── command_manager.cpp
+│   │   └── game.{h,cpp}
 │   ├── platform/              interfaces and implementations
 │   │   ├── renderer.h
 │   │   ├── input.h
-│   │   ├── clock.h
+│   │   ├── clock.{h,cpp}
+|   |   ├── command_manager.cpp
 │   │   ├── storage.h
-│   │   ├── SystemClock, FileStorage
-│   │   ├── TerminalInput, TerminalRenderer
+│   │   ├── FileStorage
+│   │   ├── terminal_input.{h, cpp}
+|   |   ├── terminal_renderer.h
 │   │   └── sdl/               optional SDL2 versions
 │   └── app/
 │       ├── main_cli.cpp
@@ -88,7 +89,6 @@ tamaknokkie/
 | `needs`                 | Hunger, happiness, energy and hygiene, and how fast they decay |
 | `pet_state_machine`     | Behaviour states and the rules for moving between them |
 | `action.h`              | Enum of player actions: Feed, Play, Clean, Sleep, Heal |
-| `command_manager`       | Handles the CLI commands for the pet                   |
 | `game`                  | Ties it together with `update(dt)` and `handle(action)` |
 
 **Platform (`src/platform/`)**
@@ -99,8 +99,9 @@ tamaknokkie/
 | `input.h`                    | Interface for reading player input              |
 | `clock.h`                    | Interface for measuring elapsed time            |
 | `storage.h`                  | Interface for saving and loading                |
-| `SystemClock`, `FileStorage` | Real implementations using the OS and the disk  |
-| `TerminalInput/Renderer`     | Text-based frontend                             |
+| `command_manager`            | Handles the CLI commands for the pet           |
+| `FileStorage`                | Real implementations using the OS and the disk  |
+| `terminal_input/terminal_renderer`     | Text-based frontend                             |
 | `sdl/`                       | Window, sprites and sound using SDL2            |
 
 **App (`src/app/`)**

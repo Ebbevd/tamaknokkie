@@ -1,18 +1,20 @@
 #include "core/game.h"
+#include "platform/terminal_input.h"
 
 int main() {
     // Main call point
     GameManager game;
+    TerminalInput terminal(game);
 
     while (game.getGameStatus()) {
         // intenral clock
         float deltaTime = game.gameClock.restart();
 
         // Update ASCII animation
-        game.updateAnimationCli();
+        terminal.updateAnimationCli();
 
         // Process queued commands
-        game.handleUserInput();
+        terminal.handleUserInput();
 
         // Update the main game logic 
         game.update(deltaTime);
