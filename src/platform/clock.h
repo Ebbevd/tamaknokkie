@@ -6,7 +6,7 @@ class Clock {
         double getElapsedSeconds() const;
         double getElapsedMilliseconds() const;
 
-        void restart();
+        double restart();
 
     private:
         std::chrono::steady_clock::time_point startTime;

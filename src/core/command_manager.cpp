@@ -1,12 +1,14 @@
 #include "game.h"
 #include <iostream>
+#include <iomanip>
 
 // COMMAND MANAGER
 CommandManager::CommandManager(GameManager& game) : game(game) {
     commandList = {
         {"help", [this]() { helpCommand(); }},
         {"quit", [this]() { quitCommand(); }},
-        {"status", [this]() { statusCommand(); }}
+        {"game-status", [this]() { gameStatusCommand(); }},
+        {"tama-status", [this]() { tamaStatusCommand(); }},
     };
 }
 
@@ -23,7 +25,8 @@ void CommandManager::helpCommand() {
     std::cout << "Available commands:\n";
     std::cout << " help\n";
     std::cout << " quit\n";
-    std::cout << " status\n";
+    std::cout << " game-status\n";
+    std::cout << " tama-status \n";
 }
 
 void CommandManager::quitCommand() {
@@ -31,6 +34,23 @@ void CommandManager::quitCommand() {
     game.stopGame();
 }
 
-void CommandManager::statusCommand() {
-    std::cout << "To be implemented!\n";
+void CommandManager::gameStatusCommand() {
+    bool status = game.getGameStatus();
+    if (status == true) {
+        std::cout << "Game is opperational. \n";
+    } else {
+        std::cout << "Game ran into issues! See if a restart fixes it! \n";
+    }
 }
+
+void CommandManager::tamaStatusCommand() {
+    const NeedValues& status = game.getTamaStatus(); // Get the tama status 
+
+    // Display values with exactly one decimal
+    std::cout << std::fixed << std::setprecision(1);
+
+    std::cout << "Hunger " << status.hunger << "% \n";
+    std::cout << "Hapiness " << status.happiness << "% \n";
+    std::cout << "Energy " << status.energy << "% \n";
+    std::cout << "Hygiene " << status.hygiene << "% \n";
+};

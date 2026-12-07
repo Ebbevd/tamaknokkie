@@ -4,8 +4,16 @@ Clock::Clock() {
     restart();
 }
 
-void Clock::restart() {
-    startTime = std::chrono::steady_clock::now();
+// Get elapsed seconds AND reset clock
+double Clock::restart()
+{
+    auto now = std::chrono::steady_clock::now();
+
+    std::chrono::duration<double> elapsed = now - startTime;
+
+    startTime = now;
+
+    return elapsed.count();
 }
 
 double Clock::getElapsedSeconds() const {
