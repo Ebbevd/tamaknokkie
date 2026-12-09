@@ -4,6 +4,11 @@
 #include <iostream>
 #include <iomanip>
 
+// For windows systems we will need some OS specific tools for CLI clearing
+#ifdef _WIN32
+#include <windows.h>
+#endif
+
 
 // COMMAND MANAGER
 CommandManager::CommandManager(GameManager& game, TerminalInput& terminal) : game(game), terminal(terminal) {
@@ -38,7 +43,23 @@ void CommandManager::quitCommand() {
 }
 
 void CommandManager::ClearCommand() {
-    std::cout << "\033[2J\033[H" << std::flush;
+    #ifdef _WIN32
+        HANDLE hConsole = GetStdHandle(STD_OUTPUT_HANDLE);
+        DWORD mode = 0;
+
+        if (hConsole != INVALID_HANDLE_VALUE &&
+            GetConsoleMode(hConsole, &mode)) {
+
+            SetConsoleMode(
+                hConsole,
+                mode | ENABLE_VIRTUAL_TERMINAL_PROCESSING
+            );
+        }
+    #endif
+
+    // Clear screen, scrollback and reset cursor
+    std::cout << "\033[H\033[2J\033[3J" << std::flush;
+
     terminal.drawIntro();
 }
 
