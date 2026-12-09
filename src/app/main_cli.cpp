@@ -5,11 +5,12 @@ int main() {
     // Main call point
     GameManager game;
     TerminalInput terminal(game);
-
+    // Draw the intro first 
+    terminal.drawIntro();
     while (game.getGameStatus()) {
         // intenral clock
         float deltaTime = game.gameClock.restart();
-
+        
         // Update ASCII animation
         terminal.updateAnimationCli();
 

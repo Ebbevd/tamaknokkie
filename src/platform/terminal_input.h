@@ -12,20 +12,25 @@
 
 // Forward declaration
 class GameManager;
+class TerminalInput;
 
 class CommandManager {
 public:
-    explicit CommandManager(GameManager& game);
+    explicit CommandManager(GameManager& game, TerminalInput& terminal);
 
     void executeCommand(const std::string& command);
 
 private:
     GameManager& game;
+    TerminalInput& terminal;
 
     std::unordered_map<std::string, std::function<void()>> commandList;
 
+
+    // Commands
     void helpCommand();
     void quitCommand();
+    void ClearCommand();
     void tamaStatusCommand();
 };
 
@@ -36,6 +41,7 @@ public:
 
     void updateAnimationCli();
     void handleUserInput();
+    void drawIntro();
 
 private:
     bool animationFrame = false;
