@@ -24,13 +24,14 @@ private:
     GameManager& game;
     TerminalInput& terminal;
 
-    std::unordered_map<std::string, std::function<void()>> commandList;
+    std::unordered_map<std::string, std::function<void(const std::string&)>> commandList;
 
 
     // Commands
     void helpCommand();
     void quitCommand();
     void ClearCommand();
+    void feedCommand(std::string foodType);
     void tamaStatusCommand();
 };
 

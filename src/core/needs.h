@@ -1,4 +1,5 @@
 #pragma once
+#include <string>
 // Each need is a number from 0 to 100 that decays at a configurable rate. 
 // The rates live in a data structure, so difficulty can be tuned without changing any logic.
 
@@ -18,6 +19,12 @@ struct NeedDecayRates {
     float hygiene = 0.006f; 
 };
 
+// Initalised Food struct intended to fill with ('food_type', health_buf)
+struct Food {
+    std::string food_type;
+    float health_buff;
+};
+
 // Hunger, happiness, energy and hygiene, and how fast they decay
 class tamaNeeds{
     public:
@@ -31,13 +38,7 @@ class tamaNeeds{
 
         // Get the current needs
         const NeedValues& getValues() const;
-
-        // Methods to modify the individual needs 
-        void feed(float amount);
-        void play(float amount);
-        void rest(float amount);
-        void clean(float amount);
-
+        NeedValues& setValues();
 
     private:
         NeedValues values;
