@@ -22,7 +22,13 @@ void GameManager::stopGame() {
     gameRunning = false;
 }
 
-// get tama status
+// Feed tama
+void GameManager::feedTama(std::string foodType) {
+    
+    tamaPet.feed(foodType);
+}
+
+// Get tama status
 const NeedValues& GameManager::getTamaStatus() const {
     return tamaPet.getNeeds().getValues();
 }

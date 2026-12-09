@@ -12,6 +12,8 @@ class GameManager{
 
         const NeedValues& getTamaStatus() const;
 
+        void feedTama(std::string foodType);
+
         void stopGame();
 
         void update(float deltaTime);
