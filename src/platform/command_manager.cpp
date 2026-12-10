@@ -19,6 +19,7 @@ CommandManager::CommandManager(GameManager& game, TerminalInput& terminal)
         {"help", [this](const std::string&) { helpCommand(); }},
         {"quit", [this](const std::string&) { quitCommand(); }},
         {"clear", [this](const std::string&) { ClearCommand(); }},
+        {"shop", [this](const std::string&) { shopCommand(); }},
         {"feed", [this](const std::string& foodType) { feedCommand(foodType); }},
         {"tama-status", [this](const std::string&) { tamaStatusCommand(); }},
     };
@@ -49,7 +50,8 @@ void CommandManager::helpCommand() {
     std::cout << " help\n";
     std::cout << " quit\n";
     std::cout << " clear\n";
-    std::cout << " feed -[food-type]\n";
+    std::cout << " shop\n";
+    std::cout << " feed [food-type]\n";
     std::cout << " tama-status \n \n";
 }
 
@@ -77,6 +79,17 @@ void CommandManager::ClearCommand() {
     std::cout << "\033[H\033[2J\033[3J" << std::flush;
 
     terminal.drawIntro();
+}
+
+void CommandManager::shopCommand() {
+    std::string foodType = game.fillInventory();
+
+    if (foodType != "") {
+        std::cout << "Went shopping and found a " << foodType << "! \n\n";
+    } else {
+        std::cout << "The store was out of food! \n\n";
+    }
+    
 }
 
 void CommandManager::feedCommand(std::string foodType) {

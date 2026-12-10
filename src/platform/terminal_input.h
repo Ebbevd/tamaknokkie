@@ -31,6 +31,7 @@ private:
     void helpCommand();
     void quitCommand();
     void ClearCommand();
+    void shopCommand();
     void feedCommand(std::string foodType);
     void tamaStatusCommand();
 };

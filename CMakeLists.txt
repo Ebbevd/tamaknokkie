@@ -24,6 +24,10 @@ else()
   target_compile_options(tama_warnings INTERFACE -Wall -Wextra -Wpedantic)
 endif()
 
+# Copy assets folder to build directory
+file(COPY ${CMAKE_SOURCE_DIR}/src/assets
+    DESTINATION ${CMAKE_BINARY_DIR})
+
 # ---------------------------------------------------------------------------
 # Core: pure game logic, no platform dependencies (portable to embedded)
 # ---------------------------------------------------------------------------
@@ -72,6 +76,12 @@ if(TAMA_BUILD_SDL)
     COMMAND ${CMAKE_COMMAND} -E copy_directory
             ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:tama_sdl_app>/assets)
 endif()
+
+# ---------------------------------------------------------------------------
+# Additional packages
+# ---------------------------------------------------------------------------
+find_package(nlohmann_json CONFIG REQUIRED)
+target_link_libraries(tama_cli PRIVATE nlohmann_json::nlohmann_json)
 
 # ---------------------------------------------------------------------------
 # Tests (core is testable because it never touches real time or I/O)
