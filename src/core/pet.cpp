@@ -3,8 +3,7 @@
 #include <iostream>
 
 tamaPet::tamaPet(const NeedDecayRates& rates)
-    : needs(rates)
-{
+    : needs(rates) {
 }
 
 void tamaPet::update(float deltaTime)
@@ -42,14 +41,14 @@ void tamaPet::feed(const std::string& foodType) {
 
     // Food doesn't exist
     if (it == tamaInventory.end()) {
-        std::cout << "Food not found in inventory! Your current inventory is listed below. \n";
+        std::cout << foodType << "not found in inventory! Your current inventory is listed below. \n";
         // First check if it is empty
         if (tamaInventory.empty()){
             std::cout << "Inventory is empty! \n";
         }
         // print current inventory
         for (const Food& item : tamaInventory) {
-            std::cout << "- " << item.food_type << "\n";
+            std::cout << "- " << item.food_type << " health buff: " << item.health_buff << "\n";
         }
         std::cout << "\n";
         return;

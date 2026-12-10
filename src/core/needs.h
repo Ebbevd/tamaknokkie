@@ -23,6 +23,7 @@ struct NeedDecayRates {
 struct Food {
     std::string food_type;
     float health_buff;
+    float chance;
 };
 
 // Hunger, happiness, energy and hygiene, and how fast they decay
