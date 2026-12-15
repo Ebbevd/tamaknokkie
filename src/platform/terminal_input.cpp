@@ -55,10 +55,19 @@ void TerminalInput::readUserInput() {
             lock_guard<mutex> lock(commandMutex);
             commandQueue.push(command);
         }
+
+        // Wake up the thread waiting for input
+        inputCondition.notify_one();
+        
         if (command == "quit") {
             break;
         }
     }
+    // Input thread has stopped
+    inputRunning = false;
+
+    // Wake up any threads waiting for input
+    inputCondition.notify_all();
 };
 
 // MAIN THREAD
@@ -81,3 +90,20 @@ void TerminalInput::handleUserInput() {
     }
 };
 
+
+std::string TerminalInput::waitForInput() {
+    std::unique_lock<std::mutex> lock(commandMutex);
+
+    inputCondition.wait(lock, [this]() {
+        return !commandQueue.empty() || !inputRunning;
+    });
+
+    if (commandQueue.empty()) {
+        return "";
+    }
+
+    std::string input = std::move(commandQueue.front());
+    commandQueue.pop();
+
+    return input;
+}
