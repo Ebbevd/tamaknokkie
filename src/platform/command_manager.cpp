@@ -1,5 +1,6 @@
 #include "terminal_input.h"
 #include "core/game.h"
+#include "core/minigames.h"
 
 #include <iostream>
 #include <iomanip>
@@ -21,6 +22,7 @@ CommandManager::CommandManager(GameManager& game, TerminalInput& terminal)
         {"clear", [this](const std::string&) { ClearCommand(); }},
         {"shop", [this](const std::string&) { shopCommand(); }},
         {"feed", [this](const std::string& foodType) { feedCommand(foodType); }},
+        {"play", [this](const std::string&) { playCommand(); }},
         {"tama-status", [this](const std::string&) { tamaStatusCommand(); }},
     };
 }
@@ -52,6 +54,7 @@ void CommandManager::helpCommand() {
     std::cout << " clear\n";
     std::cout << " shop\n";
     std::cout << " feed [food-type]\n";
+    std::cout << " play \n";
     std::cout << " tama-status \n \n";
 }
 
@@ -89,7 +92,6 @@ void CommandManager::shopCommand() {
     } else {
         std::cout << "The store was out of food! \n\n";
     }
-    
 }
 
 void CommandManager::feedCommand(std::string foodType) {
@@ -98,6 +100,18 @@ void CommandManager::feedCommand(std::string foodType) {
         return;
     }
     game.feedTama(foodType);
+}
+
+void CommandManager::playCommand(){
+    // Start a minigame instance 
+    MiniGames miniGame(game, terminal);
+    bool won = miniGame.pick_game();
+    if (won) {
+        std::cout << "You won congratulations!! \n \n";
+    } else {
+        std::cout << "You lost :( \n \n";
+    }
+
 }
 
 void CommandManager::tamaStatusCommand() {

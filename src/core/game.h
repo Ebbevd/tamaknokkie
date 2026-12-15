@@ -17,13 +17,14 @@ class GameManager{
         void feedTama(std::string foodType);
         void stopGame(); 
         void update(float deltaTime);
+        // Random device
+        std::random_device randomDevice;
 
     private:
         bool gameRunning = true;
         // Pet
         tamaPet tamaPet; 
 
-        // Random device
-        std::random_device randomDevice;
+        
 };
 

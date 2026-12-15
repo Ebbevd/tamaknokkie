@@ -36,6 +36,7 @@ add_library(tama_core
   src/core/needs.cpp
   src/core/pet_state_machine.cpp
   src/core/game.cpp
+  src/core/minigames.cpp
 )
 target_include_directories(tama_core PUBLIC src)
 target_link_libraries(tama_core PRIVATE tama_warnings)

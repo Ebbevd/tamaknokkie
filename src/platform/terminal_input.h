@@ -7,6 +7,7 @@
 #include <atomic>
 #include <unordered_map>
 #include <functional>
+#include <condition_variable>
 
 #include "clock.h"
 
@@ -33,6 +34,7 @@ private:
     void ClearCommand();
     void shopCommand();
     void feedCommand(std::string foodType);
+    void playCommand();
     void tamaStatusCommand();
 };
 
@@ -44,6 +46,7 @@ public:
     void updateAnimationCli();
     void handleUserInput();
     void drawIntro();
+    std::string waitForInput();
 
 private:
     bool animationFrame = false;
@@ -58,6 +61,7 @@ private:
     // Input thread
     std::thread inputThread;
     std::atomic<bool> inputRunning{true};
-
+    std::condition_variable inputCondition;
+    
     void readUserInput();
 };
