@@ -14,7 +14,7 @@ class GameManager{
         const NeedValues& getTamaStatus() const;
 
         std::string fillInventory(); // Fills inventory with a random food
-        void feedTama(std::string foodType);
+        std::string feedTama(std::string foodType);
         void stopGame(); 
         void update(float deltaTime);
         // Random device

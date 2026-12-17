@@ -99,13 +99,23 @@ void CommandManager::feedCommand(std::string foodType) {
         std::cout << "Usage: feed [food-type]\n\n";
         return;
     }
-    game.feedTama(foodType);
+    std::string resp = game.feedTama(foodType);
+    std::cout << resp;
+
 }
 
 void CommandManager::playCommand(){
     // Start a minigame instance 
-    MiniGames miniGame(game, terminal);
-    bool won = miniGame.pick_game();
+    MiniGames miniGame(game);
+
+    //Retrieve the minigame
+    std::string resp = miniGame.pick_game();
+    std::cout << resp;
+
+    // get the user answer
+    std::string const answer = terminal.waitForInput();
+    bool won = miniGame.send_answer(answer);
+
     if (won) {
         std::cout << "You won congratulations!! \n \n";
     } else {

@@ -74,9 +74,10 @@ string GameManager::fillInventory() { // MAKE THIS RANDOM!
 }
 
 // Feed tama
-void GameManager::feedTama(std::string foodType) {
+std::string GameManager::feedTama(std::string foodType) {
     
-    tamaPet.feed(foodType);
+    std::string resp = tamaPet.feed(foodType);
+    return resp;
 }
 
 // Get tama status

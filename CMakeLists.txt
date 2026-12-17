@@ -88,20 +88,31 @@ target_link_libraries(tama_cli PRIVATE nlohmann_json::nlohmann_json)
 # Tests (core is testable because it never touches real time or I/O)
 # ---------------------------------------------------------------------------
 if(TAMA_BUILD_TESTS)
-  enable_testing()
-  include(FetchContent)
-  FetchContent_Declare(
-    doctest
-    GIT_REPOSITORY https://github.com/doctest/doctest.git
-    GIT_TAG v2.4.11
-  )
-  FetchContent_MakeAvailable(doctest)
+    enable_testing()
 
-  add_executable(tama_tests
-    tests/test_main.cpp
-    tests/test_needs.cpp
-    tests/test_state_machine.cpp
-  )
-  target_link_libraries(tama_tests PRIVATE tama_core doctest::doctest tama_warnings)
-  add_test(NAME tama_tests COMMAND tama_tests)
+    include(FetchContent)
+
+    FetchContent_Declare(
+        doctest
+        GIT_REPOSITORY https://github.com/doctest/doctest.git
+        GIT_TAG v2.4.11
+    )
+
+    FetchContent_MakeAvailable(doctest)
+
+    add_executable(tama_tests
+        tests/test_main.cpp
+        tests/test_needs.cpp
+        tests/test_state_machine.cpp
+        tests/test_minigames.cpp
+    )
+
+    target_link_libraries(tama_tests
+        PRIVATE
+        tama_platform
+        doctest::doctest
+        tama_warnings
+    )
+
+    add_test(NAME tama_tests COMMAND tama_tests)
 endif()
