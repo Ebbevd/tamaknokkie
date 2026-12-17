@@ -32,13 +32,13 @@ std::vector<Food> _loadFood() {
 }
 
 // Constructor
-GameManager::GameManager() : tamaPet(NeedDecayRates{}){
+GameManager::GameManager() : pet(NeedDecayRates{}){
     gameRunning = true;
 };
 
 void GameManager::update(float deltaTime)
 {
-    tamaPet.update(deltaTime);
+    pet.update(deltaTime);
 };
 
 // Game status
@@ -65,7 +65,7 @@ string GameManager::fillInventory() { // MAKE THIS RANDOM!
         bernoulli_distribution dist(food.chance);
         if (dist(g)) {
             pickedFood = food;
-            tamaPet.fillInventory(pickedFood);
+            pet.fillInventory(pickedFood);
             return food.food_type;
         }
     }
@@ -76,13 +76,13 @@ string GameManager::fillInventory() { // MAKE THIS RANDOM!
 // Feed tama
 std::string GameManager::feedTama(std::string foodType) {
     
-    std::string resp = tamaPet.feed(foodType);
+    std::string resp = pet.feed(foodType);
     return resp;
 }
 
 // Get tama status
 const NeedValues& GameManager::getTamaStatus() const {
-    return tamaPet.getNeeds().getValues();
+    return pet.getNeeds().getValues();
 }
 
 

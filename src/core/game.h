@@ -23,7 +23,7 @@ class GameManager{
     private:
         bool gameRunning = true;
         // Pet
-        tamaPet tamaPet; 
+        tamaPet pet; 
 
         
 };
