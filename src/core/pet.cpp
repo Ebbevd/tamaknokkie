@@ -49,7 +49,7 @@ std::string tamaPet::feed(const std::string& foodType) {
         }
         // print current inventory
         for (const Food& item : tamaInventory) {
-            message = " - " + item.food_type + " health buff: " + std::to_string(item.health_buff) + "\n \n";
+            message += " - " + item.food_type + " health buff: " + std::to_string(item.health_buff) + "\n \n";
         }
         return message;
     }
@@ -72,9 +72,22 @@ std::string tamaPet::feed(const std::string& foodType) {
     return message;
 }
 
+const std::vector<Food>& tamaPet::getInventory() const {
+    return tamaInventory;
+}
+
+void tamaPet::setInventory(const std::vector<Food>& inventory) {
+    tamaInventory = inventory;
+}
+
 // Actions: Play
-void tamaPet::play() {
-    
+void tamaPet::play(bool won, float buff) {
+    // play command will give energy
+    if (won){
+        // won the game will receive buff to energy
+        auto& values = needs.setValues();
+        values.happiness += buff;
+    }
 }
 
 // Actions: Rest
