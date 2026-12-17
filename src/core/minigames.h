@@ -7,13 +7,17 @@
 
 class MiniGames {
     public:
-        explicit MiniGames(GameManager& manager, TerminalInput& terminal);
-        bool math_game();
-        bool pick_game();
+        explicit MiniGames(GameManager& manager);
+        bool math_game(std::string const guess);
+        std::string generate_math_question();
+        std::string pick_game();
+        bool send_answer(std::string anwser);
         
     private:
         GameManager& gameManager;
-        TerminalInput& terminal;
+
+        // Math game related
         std::vector<std::string> signs = {"+", "-", "x"};
-        
+        std::string question;
+        int answer = 0;
 };

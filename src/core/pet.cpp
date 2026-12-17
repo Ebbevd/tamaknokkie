@@ -29,7 +29,7 @@ void tamaPet::fillInventory(Food& food) {
 };
 
 // Actions: Feed
-void tamaPet::feed(const std::string& foodType) {
+std::string tamaPet::feed(const std::string& foodType) {
     // Find food in inventory
     auto it = std::find_if(
         tamaInventory.begin(),
@@ -40,18 +40,18 @@ void tamaPet::feed(const std::string& foodType) {
     );
 
     // Food doesn't exist
+    std::string message = ""; 
     if (it == tamaInventory.end()) {
-        std::cout << foodType << "not found in inventory! Your current inventory is listed below. \n";
+        message = foodType + " not found in inventory! Your current inventory is listed below. \n\n";
         // First check if it is empty
         if (tamaInventory.empty()){
-            std::cout << "Inventory is empty! \n";
+            message = " Inventory is empty! \n\n";
         }
         // print current inventory
         for (const Food& item : tamaInventory) {
-            std::cout << "- " << item.food_type << " health buff: " << item.health_buff << "\n";
+            message = " - " + item.food_type + " health buff: " + std::to_string(item.health_buff) + "\n \n";
         }
-        std::cout << "\n";
-        return;
+        return message;
     }
 
     // Retrieve the actual Food struct
@@ -68,6 +68,8 @@ void tamaPet::feed(const std::string& foodType) {
 
     // Remove consumed food
     tamaInventory.erase(it);
+
+    return message;
 }
 
 // Actions: Play

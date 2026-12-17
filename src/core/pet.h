@@ -18,7 +18,7 @@ class tamaPet{
         const tamaNeeds& getNeeds() const;
 
         // Methods to modify the individual needs 
-        void feed(const std::string& foodType);
+        std::string feed(const std::string& foodType);
         void play();
         void rest();
         void clean();
