@@ -15,7 +15,16 @@ int calculate_answer(const std::string& question) {
     int num_b;
     char operation;
 
-    if (!(stream >> num_a >> operation >> num_b)) {
+    // Handle optional "math :" prefix
+    std::string input = question;
+
+    if (input.starts_with("math :")) {
+        input = input.substr(6);
+    }
+
+    std::istringstream math_stream(input);
+
+    if (!(math_stream >> num_a >> operation >> num_b)) {
         throw std::runtime_error("Invalid math question: " + question);
     }
 
@@ -33,7 +42,6 @@ int calculate_answer(const std::string& question) {
             throw std::runtime_error("Unknown math operator");
     }
 }
-
 
 // --------------------------------------------------
 // TEST 1: Question generation
