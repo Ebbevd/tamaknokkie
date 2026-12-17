@@ -85,4 +85,17 @@ const NeedValues& GameManager::getTamaStatus() const {
     return pet.getNeeds().getValues();
 }
 
+// Get game state 
+GameState GameManager::getState() const {
+    GameState state;
 
+    state.needs = pet.getNeeds().getValues();
+    state.inventory = pet.getInventory();
+
+    return state;
+}
+
+void GameManager::setState(const GameState& state) {
+    pet.setNeeds().setValues() = state.needs;
+    pet.setInventory(state.inventory);
+}

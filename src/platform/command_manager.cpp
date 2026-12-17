@@ -116,6 +116,9 @@ void CommandManager::playCommand(){
     std::string const answer = terminal.waitForInput();
     bool won = miniGame.send_answer(answer);
 
+    // give the pet the buf
+    game.pet.play(won, miniGame.currentMiniGame.energy_buff);
+
     if (won) {
         std::cout << "You won congratulations!! \n \n";
     } else {

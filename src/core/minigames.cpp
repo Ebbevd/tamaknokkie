@@ -5,6 +5,11 @@
 // Constructor
 MiniGames::MiniGames(GameManager& manager)
     : gameManager(manager){
+        // Will improve this by using a json file later
+        MiniGametypes game1;
+        game1.game_type = "math";
+        game1.energy_buff = 1.0f;
+        miniGameTypesVector.push_back(game1);
 }
 
 std::string MiniGames::generate_math_question(){
@@ -42,10 +47,11 @@ bool MiniGames::math_game(std::string const guess){
 };
 
 std::string MiniGames::pick_game(){
-    //TEST 
+    currentMiniGame = miniGameTypesVector.front();
     std::string resp = generate_math_question();
-    return resp;
-}
+    return currentMiniGame.game_type + " : " + resp;
+};
+
 
 bool MiniGames::send_answer(std::string answer){
     bool won = this->math_game(answer);
