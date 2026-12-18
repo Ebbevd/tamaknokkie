@@ -23,6 +23,8 @@ CommandManager::CommandManager(GameManager& game, TerminalInput& terminal)
         {"shop", [this](const std::string&) { shopCommand(); }},
         {"feed", [this](const std::string& foodType) { feedCommand(foodType); }},
         {"play", [this](const std::string&) { playCommand(); }},
+        {"rest", [this](const std::string&) { restCommand(); }},
+        {"clean", [this](const std::string&) { cleanCommand(); }},
         {"tama-status", [this](const std::string&) { tamaStatusCommand(); }},
     };
 }
@@ -36,6 +38,12 @@ void CommandManager::executeCommand(const std::string& command) {
     // Split command and argument
     stream >> commandName;
     std::getline(stream >> std::ws, argument);
+
+    // Do not accept commands if resting exept clear
+    if (game.isResting and commandName != "clear"){
+        std::cout << " \n Your tama is resting! \n\n";
+        return; 
+    }
 
     // Find command
     auto it = commandList.find(commandName);
@@ -55,6 +63,8 @@ void CommandManager::helpCommand() {
     std::cout << " shop\n";
     std::cout << " feed [food-type]\n";
     std::cout << " play \n";
+    std::cout << " rest \n";
+    std::cout << " clean \n";
     std::cout << " tama-status \n \n";
 }
 
@@ -123,6 +133,32 @@ void CommandManager::playCommand(){
         std::cout << "You won congratulations!! \n \n";
     } else {
         std::cout << "You lost :( \n \n";
+    }
+}
+
+void CommandManager::restCommand() {
+    game.letTamaRest(); // Time value set in game header
+}
+
+void CommandManager::cleanCommand() {
+    int num_right = 0;
+    for(int i = 0; i < game.cleaning_questions_asked; i++){
+        char expecting = game.cleanTama();
+        std::cout << "Quickly, press the following key to clean your tama: " << expecting << " ";
+        std::string const answer = terminal.waitForInputWithTimeLimit(game.cleaning_time_limit);
+        std::cout << "\n";
+
+        if (std::string(1, expecting) == answer){
+            num_right += 1;
+        }
+    }
+    float percentage_right = static_cast<float>(num_right) / game.cleaning_questions_asked;
+
+    if (percentage_right > game.minimal_win_percentage){
+        game.pet.clean(game.cleaning_buf); // ok we clean the pet
+        std::cout << "Your pet is clean :) \n\n";
+    } else {
+        std::cout << "Sorry you did not clean your pet well enough! \n\n";
     }
 
 }

@@ -39,6 +39,7 @@ GameManager::GameManager() : pet(NeedDecayRates{}){
 void GameManager::update(float deltaTime)
 {
     pet.update(deltaTime);
+    updateRest();
 };
 
 // Game status
@@ -78,6 +79,33 @@ std::string GameManager::feedTama(std::string foodType) {
     
     std::string resp = pet.feed(foodType);
     return resp;
+}
+
+// Let tama rest 
+void GameManager::letTamaRest() {
+    if (isResting) {
+        return;
+    }
+
+    isResting = true;
+    gameClock.startRestTimer(tamaRestTime);
+}
+
+void GameManager::updateRest() {
+    if (isResting && gameClock.isRestFinished()) {
+        isResting = false;
+        pet.rest(restBuf);
+    }
+}
+
+// Cleaning 
+char GameManager::cleanTama(){
+    // Clean tama quick time events with wasd. 
+    // Each call of this method returns a random value of wasd - later when we use buttons we can send this. 
+    // Shuffle the food vector 
+    mt19937 g(random_device{}()); 
+    shuffle(quickTimeCLIKeys.begin(), quickTimeCLIKeys.end(), g);
+    return quickTimeCLIKeys.front();
 }
 
 // Get tama status

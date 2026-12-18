@@ -2,6 +2,7 @@
 #include "needs.h"
 #include <vector>
 
+
 class tamaPet{
     public:
         explicit tamaPet(const NeedDecayRates& rates);
@@ -26,8 +27,8 @@ class tamaPet{
         // Methods to modify the individual needs 
         std::string feed(const std::string& foodType);
         void play(bool won, float buff);
-        void rest();
-        void clean();
+        void rest(float buff);
+        void clean(float buff);
 
     private:
         tamaNeeds needs;

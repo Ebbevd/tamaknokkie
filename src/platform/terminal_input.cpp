@@ -107,3 +107,26 @@ std::string TerminalInput::waitForInput() {
 
     return input;
 }
+
+std::string TerminalInput::waitForInputWithTimeLimit(float time_limit) {
+    std::unique_lock<std::mutex> lock(commandMutex);
+
+    bool received = inputCondition.wait_for(
+        lock,
+        std::chrono::duration<float>(time_limit),
+        [this]() {
+            return !commandQueue.empty() || !inputRunning;
+        }
+    );
+
+    // Time expired or input stopped
+    if (!received || commandQueue.empty()) {
+        return "";
+    }
+
+    std::string input = std::move(commandQueue.front());
+    commandQueue.pop();
+
+    return input;
+}
+

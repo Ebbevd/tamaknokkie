@@ -10,6 +10,7 @@ struct GameState {
     std::vector<Food> inventory;
 };
 
+
 class GameManager{
     public:
         GameManager();
@@ -28,9 +29,23 @@ class GameManager{
         // Tama inventory
         std::string fillInventory(); // Fills inventory with a random food
         std::string feedTama(std::string foodType);
+        
 
         void stopGame(); 
         void update(float deltaTime);
+        
+        // Resting
+        bool isResting = false;
+        void letTamaRest(); 
+        void updateRest();
+        
+        // Cleaning 
+        int const cleaning_questions_asked = 4;
+        float const minimal_win_percentage = 0.5f;
+        float const cleaning_buf = 5.0f;
+        float const cleaning_time_limit = 1.0f; // seconds
+        char cleanTama();
+        std::vector<char> quickTimeCLIKeys = {'w', 'a', 's', 'd'};
 
         // Random device
         std::random_device randomDevice;
@@ -40,6 +55,10 @@ class GameManager{
 
     private:
         bool gameRunning = true;
+
+        // Resting
+        int const tamaRestTime = 60000; // Time in MS
+        float const restBuf = 5.0f;
         
 
         

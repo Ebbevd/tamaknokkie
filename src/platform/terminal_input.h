@@ -35,6 +35,8 @@ private:
     void shopCommand();
     void feedCommand(std::string foodType);
     void playCommand();
+    void restCommand();
+    void cleanCommand();
     void tamaStatusCommand();
 };
 
@@ -47,7 +49,9 @@ public:
     void handleUserInput();
     void drawIntro();
     std::string waitForInput();
+    std::string waitForInputWithTimeLimit(float time_limit);
 
+    
 private:
     bool animationFrame = false;
 
