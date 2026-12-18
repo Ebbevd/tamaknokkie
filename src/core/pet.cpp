@@ -91,11 +91,15 @@ void tamaPet::play(bool won, float buff) {
 }
 
 // Actions: Rest
-void tamaPet::rest() {
-    
+void tamaPet::rest(float const buff) { 
+    // Give resting buff
+    auto& values = needs.setValues();
+    values.energy += buff;
 }
 
 // Actions: Clean
-void tamaPet::clean(){
-
+void tamaPet::clean(float const buff){
+    // Give cleaning buff
+    auto& values = needs.setValues();
+    values.hygiene += buff;
 }

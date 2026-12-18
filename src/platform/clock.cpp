@@ -1,4 +1,5 @@
 #include "clock.h"
+#include <thread>
 
 Clock::Clock() {
     restart();
@@ -26,4 +27,13 @@ double Clock::getElapsedSeconds() const {
 
 double Clock::getElapsedMilliseconds() const {
     return getElapsedSeconds() * 1000.0;
+}
+
+void Clock::startRestTimer(int time) {
+    restEndTime = std::chrono::steady_clock::now()
+                + std::chrono::milliseconds(time);
+}
+
+bool Clock::isRestFinished() const {
+    return std::chrono::steady_clock::now() >= restEndTime;
 }
