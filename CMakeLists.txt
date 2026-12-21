@@ -59,15 +59,15 @@ add_executable(tama_cli src/app/main_cli.cpp)
 target_link_libraries(tama_cli PRIVATE tama_platform tama_warnings)
 
 # ---------------------------------------------------------------------------
-# Optional SDL2 frontend (sprites, sound, window)
+# Optional SDL3 frontend (sprites, sound, window)
 # ---------------------------------------------------------------------------
 if(TAMA_BUILD_SDL)
-  find_package(SDL2 REQUIRED)
+  find_package(SDL3 REQUIRED CONFIG)
   add_library(tama_sdl
     src/platform/sdl/sdl_renderer.cpp
     src/platform/sdl/sdl_input.cpp
   )
-  target_link_libraries(tama_sdl PUBLIC tama_platform SDL2::SDL2 PRIVATE tama_warnings)
+  target_link_libraries(tama_sdl PUBLIC tama_platform SDL3::SDL3 PRIVATE tama_warnings)
 
   add_executable(tama_sdl_app src/app/main_sdl.cpp)
   target_link_libraries(tama_sdl_app PRIVATE tama_sdl tama_warnings)
@@ -75,14 +75,21 @@ if(TAMA_BUILD_SDL)
   # Copy sprites/sounds next to the binary
   add_custom_command(TARGET tama_sdl_app POST_BUILD
     COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${CMAKE_SOURCE_DIR}/assets $<TARGET_FILE_DIR:tama_sdl_app>/assets)
+            ${CMAKE_SOURCE_DIR}/src/assets $<TARGET_FILE_DIR:tama_sdl_app>/assets)
 endif()
 
 # ---------------------------------------------------------------------------
 # Additional packages
 # ---------------------------------------------------------------------------
 find_package(nlohmann_json CONFIG REQUIRED)
-target_link_libraries(tama_cli PRIVATE nlohmann_json::nlohmann_json)
+
+target_link_libraries(tama_platform
+    PUBLIC
+    tama_core
+    nlohmann_json::nlohmann_json
+    PRIVATE
+    tama_warnings
+)
 
 # ---------------------------------------------------------------------------
 # Tests (core is testable because it never touches real time or I/O)
