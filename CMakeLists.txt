@@ -62,20 +62,40 @@ target_link_libraries(tama_cli PRIVATE tama_platform tama_warnings)
 # Optional SDL3 frontend (sprites, sound, window)
 # ---------------------------------------------------------------------------
 if(TAMA_BUILD_SDL)
-  find_package(SDL3 REQUIRED CONFIG)
-  add_library(tama_sdl
-    src/platform/sdl/sdl_renderer.cpp
-    src/platform/sdl/sdl_input.cpp
-  )
-  target_link_libraries(tama_sdl PUBLIC tama_platform SDL3::SDL3 PRIVATE tama_warnings)
 
-  add_executable(tama_sdl_app src/app/main_sdl.cpp)
-  target_link_libraries(tama_sdl_app PRIVATE tama_sdl tama_warnings)
+    find_package(SDL3 REQUIRED CONFIG)
+    find_package(SDL3_ttf REQUIRED CONFIG)
 
-  # Copy sprites/sounds next to the binary
-  add_custom_command(TARGET tama_sdl_app POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_directory
-            ${CMAKE_SOURCE_DIR}/src/assets $<TARGET_FILE_DIR:tama_sdl_app>/assets)
+    add_library(tama_sdl
+        src/platform/sdl/sdl_renderer.cpp
+        src/platform/sdl/sdl_input.cpp
+    )
+
+    target_link_libraries(tama_sdl
+        PUBLIC
+            tama_platform
+            SDL3::SDL3
+            SDL3_ttf::SDL3_ttf
+        PRIVATE
+            tama_warnings
+    )
+
+    add_executable(tama_sdl_app src/app/main_sdl.cpp)
+    set_target_properties(tama_sdl_app PROPERTIES WIN32_EXECUTABLE FALSE)
+
+    target_link_libraries(tama_sdl_app
+        PRIVATE
+            tama_sdl
+            tama_warnings
+    )
+
+    add_custom_command(
+        TARGET tama_sdl_app POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory
+            ${CMAKE_SOURCE_DIR}/src/assets
+            $<TARGET_FILE_DIR:tama_sdl_app>/assets
+    )
+
 endif()
 
 # ---------------------------------------------------------------------------
@@ -123,3 +143,4 @@ if(TAMA_BUILD_TESTS)
 
     add_test(NAME tama_tests COMMAND tama_tests)
 endif()
+
