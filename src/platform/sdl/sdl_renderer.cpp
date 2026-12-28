@@ -1,10 +1,13 @@
 #include "sdl_renderer.h"
 
 #include <stdexcept>
+#include <filesystem>
+#include <windows.h>
+#include <iostream>
+#include <fstream>
 
-SDLInterface::SDLInterface(GameManager& game)
-    : game(game)
-{
+SDLRenderer::SDLRenderer() {
+
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         throw std::runtime_error(SDL_GetError());
     }
@@ -28,66 +31,165 @@ SDLInterface::SDLInterface(GameManager& game)
         SDL_Quit();
         throw std::runtime_error(SDL_GetError());
     }
-}
 
-bool SDLInterface::isRunning() const {
-    return running;
-}
+    if (!TTF_Init()) {
+        SDL_DestroyRenderer(renderer);
+        SDL_DestroyWindow(window);
+        SDL_Quit();
+        throw std::runtime_error(SDL_GetError());
+    }
 
-void SDLInterface::handleInput() {
+    font = TTF_OpenFont(
+        "assets/fonts/CANDARA.TTF",
+        24.0f
+    );
 
-    SDL_Event event;
+    if (!font) {
+        std::cerr << "Failed to load font: "
+                << SDL_GetError() << '\n';
 
-    while (SDL_PollEvent(&event)) {
-
-        if (event.type == SDL_EVENT_QUIT) {
-            running = false;
-        }
-
-        if (event.type == SDL_EVENT_KEY_DOWN) {
-
-            switch (event.key.key) {
-
-                case SDLK_ESCAPE:
-                    running = false;
-                    break;
-
-                default:
-                    break;
-            }
-        }
+        throw std::runtime_error(
+            std::string("Failed to load font: ") +
+            SDL_GetError()
+        );
     }
 }
 
-void SDLInterface::render() {
+SDLRenderer::~SDLRenderer() {
 
-    SDL_SetRenderDrawColor(
-        renderer, 30, 30, 30, 255
-    );
-
-    SDL_RenderClear(renderer);
-
-    // Temporary pet rectangle
-    SDL_FRect pet = {
-        300.0f,
-        200.0f,
-        100.0f,
-        100.0f
-    };
-
-    SDL_SetRenderDrawColor(
-        renderer, 255, 200, 100, 255
-    );
-
-    SDL_RenderFillRect(renderer, &pet);
-
-    SDL_RenderPresent(renderer);
-}
-
-SDLInterface::~SDLInterface() {
+    TTF_CloseFont(font);
+    TTF_Quit();
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
 
     SDL_Quit();
+}
+
+void SDLRenderer::drawText(
+    const std::string& text,
+    float x,
+    float y,
+    SDL_Color color
+) {
+
+    SDL_Surface* surface =
+        TTF_RenderText_Blended(
+            font,
+            text.c_str(),
+            0,
+            color
+        );
+
+    if (!surface) {
+        return;
+    }
+
+    SDL_Texture* texture =
+        SDL_CreateTextureFromSurface(renderer, surface);
+
+    if (texture) {
+
+        SDL_FRect destination = {
+            x,
+            y,
+            static_cast<float>(surface->w),
+            static_cast<float>(surface->h)
+        };
+
+        SDL_RenderTexture(
+            renderer,
+            texture,
+            nullptr,
+            &destination
+        );
+
+        SDL_DestroyTexture(texture);
+    }
+
+    SDL_DestroySurface(surface);
+}
+
+void SDLRenderer::drawButton(
+    const std::string& label,
+    float x,
+    float y,
+    float width,
+    float height
+) {
+
+    SDL_FRect button = {
+        x, y, width, height
+    };
+
+    SDL_SetRenderDrawColor(
+        renderer, 70, 100, 160, 255
+    );
+
+    SDL_RenderFillRect(renderer, &button);
+
+    drawText(
+        label,
+        x + 15,
+        y + 10,
+        {255, 255, 255, 255}
+    );
+}
+
+void SDLRenderer::render(const SDLInput& input) {
+
+    // Background
+    SDL_SetRenderDrawColor(
+        renderer, 30, 30, 40, 255
+    );
+
+    SDL_RenderClear(renderer);
+
+    // Title
+    drawText(
+        "Tamaknokkie",
+        50,
+        30,
+        {255, 220, 100, 255}
+    );
+
+    // Commands
+    const auto& commands = input.getCommands();
+
+    for (std::size_t i = 0; i < commands.size(); ++i) {
+
+        const float y = 100.0f + static_cast<float>(i) * 38.0f;
+
+        const bool selected =
+            i == input.getSelectedIndex();
+
+        if (selected) {
+
+            SDL_FRect highlight = {
+                45, y - 3, 300, 35
+            };
+
+            SDL_SetRenderDrawColor(
+                renderer, 70, 70, 110, 255
+            );
+
+            SDL_RenderFillRect(renderer, &highlight);
+        }
+
+        drawText(
+            commands[i],
+            60,
+            y,
+            selected
+                ? SDL_Color{255, 255, 100, 255}
+                : SDL_Color{220, 220, 220, 255}
+        );
+    }
+
+    // Three control buttons
+    drawButton("Up", 50, 480, 120, 50);
+    drawButton("Down", 190, 480, 120, 50);
+    drawButton("Select", 330, 480, 120, 50);
+
+    SDL_RenderPresent(renderer);
 }

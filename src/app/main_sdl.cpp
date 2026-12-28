@@ -1,17 +1,17 @@
 #include <chrono>
 #include <thread>
+#include <string>
 
 #include "core/game.h"
-#include "platform/sdl/sdl_renderer.h"
 #include "platform/storage.h"
+
+#include "platform/sdl/sdl_input.h"
+#include "platform/sdl/sdl_renderer.h"
 
 int main() {
 
     // Main game
     GameManager game;
-
-    // SDL interface
-    SDLInterface graphics(game);
 
     // Load previous save
     GameState savedValues;
@@ -20,22 +20,39 @@ int main() {
         game.setState(savedValues);
     }
 
+    // SDL renderer
+    SDLRenderer graphics;
+
+    // SDL input
+    SDLInput input([&game](const std::string& command) {
+
+        // TODO: Connect commands to GameManager
+        // without changing core game logic.
+
+        (void)game;
+        (void)command;
+    });
+
     auto lastSave = std::chrono::steady_clock::now();
 
     // Main game loop
-    while (game.getGameStatus() && graphics.isRunning()) {
+    while (game.getGameStatus() && input.isRunning()) {
 
         // Internal clock
         float deltaTime = game.gameClock.restart();
 
         // Process SDL events
-        graphics.handleInput();
+        input.handleInput();
+
+        if (!input.isRunning()) {
+            break;
+        }
 
         // Update game logic
         game.update(deltaTime);
 
-        // Render graphics
-        graphics.render();
+        // Render SDL interface
+        graphics.render(input);
 
         // Save every 30 seconds
         auto now = std::chrono::steady_clock::now();

@@ -28,7 +28,7 @@ small embedded display.
 - A state machine for behaviour: idle, eating, sleeping, sick, dead
 - Life stages based on age (egg, baby, child, adult)
 - Saving and loading, including catch-up for the time the game was closed
-- Two frontends: a terminal version and an optional SDL2 window version
+- Two frontends: a terminal version and an optional SDL3 window version
 
 ---
 
@@ -72,7 +72,9 @@ tamaknokkie/
 │   │   ├── FileStorage
 │   │   ├── terminal_input.{h, cpp}
 |   |   ├── terminal_renderer.h
-│   │   └── sdl/               optional SDL2 versions
+│   │   └── sdl/               optional SDL3 versions
+|   |     ├── sdl_renderer.{h, cpp}
+|   |     └── sdl_input.{h, cpp}
 │   └── app/
 │       ├── main_cli.cpp
 │       └── main_sdl.cpp
@@ -102,14 +104,14 @@ tamaknokkie/
 | `command_manager`            | Handles the CLI commands for the pet           |
 | `FileStorage`                | Real implementations using the OS and the disk  |
 | `terminal_input/terminal_renderer`     | Text-based frontend                             |
-| `sdl/`                       | Window, sprites and sound using SDL2            |
+| `sdl/`                       | Window, sprites and sound using SDL3 (input & renderer)            |
 
 **App (`src/app/`)**
 
 | File            | Purpose                                              |
 |-----------------|------------------------------------------------------|
 | `main_cli.cpp`  | Builds the terminal version and runs the game loop   |
-| `main_sdl.cpp`  | Builds the SDL2 version and runs the game loop       |
+| `main_sdl.cpp`  | Builds the SDL3 version and runs the game loop       |
 
 ---
 
@@ -161,7 +163,7 @@ Requirements:
 
 - A C++20 compiler (GCC, Clang or MSVC)
 - CMake 3.16 or newer
-- SDL2 (only for the graphical frontend)
+- SDL3 (only for the graphical frontend)
 - Internet access on first configure if tests are enabled (doctest is fetched
   automatically)
 
@@ -175,7 +177,7 @@ cmake --build build
 | Option             | Default | Effect                           |
 |--------------------|---------|----------------------------------|
 | `TAMA_BUILD_TESTS` | ON      | Build the unit tests             |
-| `TAMA_BUILD_SDL`   | OFF     | Build the SDL2 window frontend   |
+| `TAMA_BUILD_SDL`   | OFF     | Build the SDL3 window frontend   |
 
 Example with the SDL frontend enabled:
 
@@ -194,7 +196,7 @@ ways to play the same game.
 | Program         | What it is                                          |
 |-----------------|-----------------------------------------------------|
 | `tama_cli`      | Terminal version with text art; control with keys   |
-| `tama_sdl_app`  | Window version with sprites and sound (needs SDL2)  |
+| `tama_sdl_app`  | Window version with sprites and sound (needs SDL3)  |
 
 ```bash
 ./build/tama_cli
@@ -222,5 +224,5 @@ ctest --test-dir build --output-on-failure
 - [ ] Saving and loading with elapsed-time catch-up
 - [ ] Evolution and life stages
 - [ ] Mini-games
-- [ ] SDL2 frontend with sprites and sound
+- [ ] SDL3 frontend with sprites and sound
 - [ ] Hardware implementation
