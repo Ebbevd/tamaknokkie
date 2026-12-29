@@ -9,7 +9,7 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
 
 option(TAMA_BUILD_TESTS "Build unit tests" ON)
-option(TAMA_BUILD_SDL "Build the SDL2 frontend" OFF)
+option(TAMA_BUILD_SDL "Build the SDL3 frontend" ON)
 
 # Default to Release if nothing was chosen
 if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
@@ -82,6 +82,11 @@ if(TAMA_BUILD_SDL)
 
     add_executable(tama_sdl_app src/app/main_sdl.cpp)
     set_target_properties(tama_sdl_app PROPERTIES WIN32_EXECUTABLE FALSE)
+
+    # Force Windows console subsystem
+    if(WIN32 AND CMAKE_CXX_COMPILER_ID MATCHES "Clang")
+        target_link_options(tama_sdl_app PRIVATE "-Wl,-subsystem,console")
+    endif()
 
     target_link_libraries(tama_sdl_app
         PRIVATE
